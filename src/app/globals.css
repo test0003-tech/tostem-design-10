@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* ===== TOSTEM Theme CSS Variables ===== */
+:root {
+  --t-primary: #1a2332;
+  --t-primary-foreground: #f8f7f4;
+  --t-accent: #c8a961;
+  --t-accent-foreground: #1a2332;
+  --t-nav-bg: #1a2332;
+  --t-nav-foreground: #f8f7f4;
+  --t-hero-overlay: rgba(26, 35, 50, 0.7);
+  --t-section-alt: #f5f3ef;
+  --t-card-bg: #ffffff;
+  --t-card-border: #e5e2db;
+  --t-button-primary: #c8a961;
+  --t-button-primary-fg: #1a2332;
+  --t-button-secondary: transparent;
+  --t-button-secondary-fg: #f8f7f4;
+  --t-muted-text: #6b7280;
+  --t-footer-bg: #1a2332;
+  --t-footer-fg: #f8f7f4;
+  --t-footer-accent: #c8a961;
+  --t-gradient-start: #1a2332;
+  --t-gradient-end: #2d3e54;
+  --t-background: #ffffff;
+  --t-footer-foreground: #e5e2da;
+}
+
+/* ===== Typography Variants ===== */
+.hero-heading {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.section-heading {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* ===== 3D Effects ===== */
+.tilt-3d {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tilt-3d:hover {
+  transform: perspective(800px) rotateX(1deg) rotateY(-1deg) translateY(-2px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+}
+
+.img-zoom-3d {
+  transition: transform 0.5s ease;
+}
+
+.img-zoom-3d:hover {
+  transform: scale(1.08);
+}
+
+.perspective-container {
+  perspective: 800px;
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--t-section-alt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--t-muted-text);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--t-accent);
+}
+
+/* ===== Themed Buttons ===== */
+.btn-primary-themed {
+  background-color: var(--t-button-primary);
+  color: var(--t-button-primary-fg);
+  transition: all 0.3s ease;
+}
+
+.btn-primary-themed:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 8px 25px -5px color-mix(in srgb, var(--t-button-primary) 50%, transparent);
+}
+
+.btn-secondary-themed {
+  background-color: var(--t-button-secondary);
+  color: var(--t-button-secondary-fg);
+  border: 2px solid var(--t-button-secondary-fg);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary-themed:hover {
+  background-color: var(--t-button-secondary-fg);
+  color: var(--t-primary);
+}
+
+/* ===== Section Alternating ===== */
+.section-alt {
+  background-color: var(--t-section-alt);
+}
+
+/* ===== Hero Overlay ===== */
+.hero-overlay {
+  background: var(--t-hero-overlay);
+}
+
+/* ===== Scrollbar Hide ===== */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Line Clamp Utilities ===== */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--t-background);
+  color: var(--t-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Smooth Animations ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ===== Selection Color ===== */
+::selection {
+  background-color: color-mix(in srgb, var(--t-accent) 30%, transparent);
+  color: var(--t-primary);
+}
